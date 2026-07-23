@@ -1,0 +1,44 @@
+# Rust
+/target/
+**/*.rs.bk
+*.bk
+*.rlib
+*.rmeta
+*.d
+*.o
+*.a
+*.so
+*.dylib
+*.dSYM/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+*.egg-info/
+
+# IDE / editor junk
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archives / extracted sources
+frf-source.zip
+frf-extracted/
+frf-linux-x86_64
+
+# Misc
+*.pdb
+*.exe
+*.dll

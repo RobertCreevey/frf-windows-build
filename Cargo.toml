@@ -1,0 +1,40 @@
+[package]
+name = "frf"
+version = "0.1.0"
+edition = "2021"
+description = "frf (Fast Recursive Finder) - a multi-threaded, real-time recursive file finder. fd-inspired."
+authors = ["Rob"]
+
+[[bin]]
+name = "frf"
+path = "src/main.rs"
+
+[dependencies]
+# CLI argument parsing
+clap = { version = "=4.4.18", features = ["derive"] }
+# Parallel, gitignore-aware directory walker - the same crate that powers
+# `fd` and `ripgrep`. This is where the real speed comes from: it uses a
+# work-stealing thread pool to walk many directories concurrently.
+ignore = "=0.4.20"
+# Regex pattern matching (default matching mode, mirrors fd)
+regex = "1"
+# Glob pattern matching (for --glob mode and --exclude)
+globset = "=0.4.14"
+# MPSC channel used to stream results from worker threads to a single
+# writer thread without fighting over a stdout mutex.
+crossbeam-channel = "0.5"
+# JSON output mode, for easy real-time parsing from Python
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Thread count auto-detection
+num_cpus = "1"
+# Ergonomic error handling
+anyhow = "1"
+
+# Tuned for maximum runtime speed at the cost of compile time / binary size.
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
