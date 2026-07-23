@@ -6,6 +6,16 @@ from a Python app: results stream out as they're found (one JSON object per
 line), so your Python process can react in real time instead of waiting for
 the whole scan to finish.
 
+## License
+
+This project is licensed under the [MIT License](./LICENSE).
+
+`frf` is derived from the architecture and ideas of [`fd`](https://github.com/sharkdp/fd),
+which is dual-licensed under MIT OR Apache-2.0. This derivative adds custom
+behavior, branding, and modifications while retaining the original open-source
+intent. If you redistribute binaries, please keep the upstream license/attribution
+intact.
+
 ## Why it's fast
 
 - Uses the [`ignore`](https://docs.rs/ignore) crate — the same parallel,
